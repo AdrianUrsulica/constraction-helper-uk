@@ -68,7 +68,13 @@ The application is designed to work across desktop, tablet and mobile screen siz
 
 ### 🧱 Concrete Calculator
 
-![Concrete Calculator](screenshots/concrete-calculator.png)
+#### Ready-Mix Concrete
+
+![Concrete Calculator - Ready Mix](screenshots/concrete-calculator-readymix.png)
+
+#### Concrete Bags
+
+![Concrete Calculator - Bags](screenshots/concrete-calculator-bags.png)
 
 ## 🚀 How to Run
 
@@ -80,7 +86,7 @@ Alternatively, the project can be run using the Live Server extension in Visual 
 
 ## 📂 Project Structure
 
-```text
+text
 construction-helper-uk/
 │
 ├── index.html
