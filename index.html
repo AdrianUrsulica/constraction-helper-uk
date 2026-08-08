@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Helper UK</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Construction Helper UK</h1>
+
+        <div class="theme-toggle">
+            <label class="switch">
+                <input type="checkbox" id="darkModeToggle">
+                <span class="slider"></span>
+            </label>
+            <span>Dark Mode</span>
+        </div>
+
+       <p class="subtitle">
+    Professional estimating tools for construction professionals and DIY projects.
+</p>
+
+<h2 class="section-title">Choose a Calculator</h2>
+
+        <div class="tool-cards">
+
+    <button class="tool-card active" onclick="showCalculator('tile')">
+        <span class="tool-icon">🟦</span>
+        <span class="tool-name">Tile Calculator</span>
+        <span class="tool-description">
+            Estimate tiles, boxes, waste and total cost.
+        </span>
+    </button>
+
+    <button class="tool-card" onclick="showCalculator('paint')">
+        <span class="tool-icon">🎨</span>
+        <span class="tool-name">Paint Calculator</span>
+        <span class="tool-description">
+            Estimate paint quantity and material cost.
+        </span>
+    </button>
+
+    <button class="tool-card" onclick="showCalculator('concrete')">
+        <span class="tool-icon">🧱</span>
+        <span class="tool-name">Concrete Calculator</span>
+        <span class="tool-description">
+            Estimate concrete volume and required materials.
+        </span>
+    </button>
+
+</div>
+
+        <div id="tileCalculator" class="calculator">
+
+           <h2>🟦 Tile Calculator</h2>
+
+            <p class="calculator-subtitle">
+                Calculate tiles, boxes, waste and estimated project cost.
+            </p>
+
+            <div class="input-group">
+                <label for="roomLength">Room Length (m)</label>
+                <input type="number" id="roomLength" placeholder="Enter room length">
+            </div>
+
+            <div class="input-group">
+                <label for="roomWidth">Room Width (m)</label>
+                <input type="number" id="roomWidth" placeholder="Enter room width">
+            </div>
+
+            <div class="input-group">
+                <label for="tileLength">Tile Length (cm)</label>
+                <input type="number" id="tileLength" placeholder="Enter tile length">
+            </div>
+
+            <div class="input-group">
+                <label for="tileWidth">Tile Width (cm)</label>
+                <input type="number" id="tileWidth" placeholder="Enter tile width">
+            </div>
+
+            <div class="input-group">
+                <label for="boxArea">Tile Area Per Box (m²)</label>
+                <input type="number" id="boxArea" placeholder="Enter box coverage">
+            </div>
+
+            <div class="input-group">
+                <label for="pricePerBox">Price Per Box (£)</label>
+                <input type="number" id="pricePerBox" placeholder="Enter price">
+            </div>
+
+            <div class="input-group">
+                <label for="pattern">Tile Pattern</label>
+                <select id="pattern" onchange="updateWasteByPattern()">
+                    <option value="10">Straight Lay - 10% Waste</option>
+                    <option value="15">Diagonal - 15% Waste</option>
+                    <option value="20">Herringbone - 20% Waste</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="waste">Waste Allowance</label>
+                <select id="waste">
+                    <option value="10">10% Waste</option>
+                    <option value="15">15% Waste</option>
+                    <option value="20">20% Waste</option>
+                </select>
+            </div>
+
+            <button onclick="calculateTiles()">
+                Calculate
+            </button>
+
+            <button class="reset-btn" onclick="resetCalculator()">Reset</button>
+
+            <div id="results"></div>
+
+        </div>
+
+    </div>
+
+    <div id="paintCalculator" class="calculator" style="display:none;">
+
+    <h2>🎨 Paint Calculator</h2>
+
+    <p class="calculator-subtitle">
+        Calculate paint quantity and estimated material cost.
+    </p>
+
+   <div class="paint-form">
+
+    <div class="input-group">
+        <label for="wallLength">Wall Length (m)</label>
+        <input type="number" id="wallLength" placeholder="Enter length">
+    </div>
+
+   <div class="input-group">
+        <label for="wallHeight">Wall Height (m)</label>
+        <input type="number" id="wallHeight" placeholder="Enter height">
+    </div>
+
+    <div class="input-group">
+        <label for="numberOfWalls">Number of Walls</label>
+        <input type="number" id="numberOfWalls" placeholder="Enter number of walls">
+    </div>
+
+    <div class="input-group">
+        <label for="doors">Number of Doors</label>
+        <input type="number" id="doors" placeholder="Enter number of doors">
+    </div>
+
+    <div class="input-group">
+        <label for="windows">Number of Windows</label>
+        <input type="number" id="windows" placeholder="Enter number of windows">
+    </div>
+
+    <div class="input-group">
+        <label for="coats">Number of Coats</label>
+        <input type="number" id="coats" placeholder="Enter number of coats">
+    </div>
+
+    <div class="input-group">
+        <label for="coverage">Paint Coverage (m²/L)</label>
+        <input type="number" id="coverage" placeholder="Enter coverage">
+    </div>
+
+    <div class="input-group">
+        <label for="tinSize">Tin Size (L)</label>
+        <input type="number" id="tinSize" placeholder="Enter tin size">
+    </div>
+
+    <div class="input-group">
+        <label for="paintPrice">Price Per Tin (£)</label>
+        <input type="number" id="paintPrice" placeholder="Enter price">
+    </div>
+
+    <button onclick="calculatePaint()">
+        Calculate
+    </button>
+
+    <button class="reset-button"
+            onclick="resetPaintCalculator()">
+        Reset
+    </button>
+
+    <div id="paintResults"></div>
+
+</div>>
+
+</div>
+
+<div id="concreteCalculator" class="calculator" style="display:none;">
+
+    <h2>🧱 Concrete Calculator</h2>
+
+    <p class="calculator-subtitle">
+        Estimate concrete volume and material requirements.
+    </p>
+
+   <div class="concrete-form">
+
+    <div class="supply-method">
+        <label for="concreteMethod">Supply Method</label>
+
+       <select id="concreteMethod">
+            <option value="ready">🚚 Ready-Mix Concrete</option>
+            <option value="bags">🧱 Concrete Bags</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label for="concreteLength">Length (m)</label>
+        <input
+            type="number"
+            id="concreteLength"
+            placeholder="Enter length">
+    </div>
+
+    <div class="input-group">
+        <label for="concreteWidth">Width (m)</label>
+        <input type="number" id="concreteWidth" placeholder="Enter width">
+    </div>
+
+    <div class="input-group">
+        <label for="concreteDepth">Depth (cm)</label>
+        <input type="number" id="concreteDepth" placeholder="Enter depth">
+    </div>
+
+    <select id="concreteWaste">
+        <option value="0">Waste (0%)</option>
+        <option value="5">Waste (5%)</option>
+        <option value="10">Waste (10%)</option>
+    </select>
+
+    <!-- Ready Mix -->
+
+    <div id="readyMixFields">
+
+        <div class="input-group">
+            <label for="pricePerM3">Price Per m³ (£)</label>
+            <input type="number" id="pricePerM3" placeholder="Enter price">
+        </div>
+
+    </div>
+
+    <!-- Bags -->
+
+    <div id="bagFields" style="display:none;">
+
+        <div class="input-group">
+            <label for="bagWeight">Bag Weight</label>
+            <select id="bagWeight">
+                <option value="20">20 kg bag</option>
+                <option value="25" selected>25 kg bag</option>
+                <option value="40">40 kg bag</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="yieldPerBag">Yield Per Bag (m³)</label>
+            <input
+                type="number"
+                id="yieldPerBag"
+                value="0.012"
+                step="0.001"
+                min="0.001">
+        </div>
+
+        <div class="input-group">
+            <label for="pricePerBag">Price Per Bag (£)</label>
+            <input
+                type="number"
+                id="pricePerBag"
+                placeholder="Enter price">
+        </div>
+    </div>
+
+    <button onclick="calculateConcrete()">
+        Calculate
+    </button>
+
+    <button class="reset-button"
+            onclick="resetConcreteCalculator()">
+        Reset
+    </button>
+
+    <div id="concreteResults"></div>
+
+</div>
+
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
