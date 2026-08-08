@@ -86,7 +86,7 @@ Alternatively, the project can be run using the Live Server extension in Visual 
 
 ## 📂 Project Structure
 
-```text
+text
 construction-helper-uk/
 │
 ├── index.html
