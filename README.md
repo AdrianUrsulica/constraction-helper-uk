@@ -94,16 +94,16 @@ construction-helper-uk/
     ├── paint-calculator.png
     └── concrete-calculator.png
 
-##  🔮 Future Improvements
+## 🔮 Future Improvements
 
-Additional construction calculators
-Material price presets
-Save project estimates
-Export estimates to PDF
-Project history
-Improved professional estimating features
-Support for larger construction projects
-Supplier and material database
+- Additional construction calculators
+- Material price presets
+- Save project estimates
+- Export estimates to PDF
+- Project history
+- Improved professional estimating features
+- Support for larger construction projects
+- Supplier and material database
 
 
 ## 🎯 Project Purpose
